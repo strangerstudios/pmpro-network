@@ -29,6 +29,14 @@ add_action( 'plugins_loaded', 'pmpron_load_textdomain' );
 
 /**
  * Get the number of site credits for a given level.
+ *
+ * @since unknown
+ * @since TBD Added $user_id arg.
+ *
+ * @param int      $level_id The membership level ID.
+ * @param int|null $user_id  The user ID to pass to the pmpron_site_credits filter. Defaults to the current user.
+ *
+ * @return mixed The number of site credits for the level.
  */
 function pmpron_getSiteCredits( $level_id, $user_id = null ) {
 	global $current_user;
