@@ -2,8 +2,8 @@
 Contributors: strangerstudios
 Tags: paid memberships pro, pmpro, multisite, network, network sites, wpmu
 Requires at least: 5.2
-Tested up to: 7.1
-Stable tag: 0.6.2
+Tested up to: 7.2
+Stable tag: 0.6.3
 
 Create a network site for the member as part of membership to the main site.
 
@@ -57,6 +57,13 @@ Please post it in the GitHub issue tracker here: https://github.com/strangerstud
 Please visit our premium support site at https://www.paidmembershipspro.com for more documentation and our support forums.
 
 == Changelog ==
+= 0.6.3 - 2026-12-09 =
+* ENHANCEMENT: Now showing an error message at checkout when the Site Name or Site Title is empty. #42 (@dparker1005)
+* BUG FIX: Fixed an issue where sites owned by network admins could be deactivated when their membership level changed. Sites that were already deactivated must be reactivated in Network Admin > Sites. #41 (@dparker1005)
+* BUG FIX: The `pmpron_site_credits` filter now receives the member's user ID instead of the current user's ID when membership levels change through checkout, the admin or webhooks. If you have custom code using this filter, check that it uses the `$user_id` parameter. #43 (@dparker1005)
+* BUG FIX: Fixed an issue where site credits could be restored for cancelled members when they visited the My Sites page. #44 (@dparker1005)
+* BUG FIX: New member sites are now fully public (Network Admin and the "Discourage search engines" setting now match), so new member sites can be indexed by search engines. Other sites created on the network keep the visibility chosen by their creator. #45 (@dparker1005)
+
 = 0.6.2 - 2026-11-19 =
 * BUG FIX: Fixed a "wpmu_new_blog is deprecated" notice when creating a new site. New-site settings now run on the `wp_initialize_site` hook. If you disabled them with `remove_action( 'wpmu_new_blog', 'pmpron_new_blogs_settings' )`, change that to `remove_action( 'wp_initialize_site', 'pmpron_new_blogs_settings', 20 );`. (#40) (@dparker1005)
 

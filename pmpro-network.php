@@ -3,7 +3,7 @@
 Plugin Name: Paid Memberships Pro - Member Network Sites Add On
 Plugin URI: https://www.paidmembershipspro.com/add-ons/pmpro-network-multisite-membership/
 Description: Create a network site for the member as part of membership to the main site.
-Version: 0.6.2
+Version: 0.6.3
 Author: Paid Memberships Pro
 Author URI: https://www.paidmembershipspro.com
 Text Domain: pmpro-network
@@ -31,7 +31,7 @@ add_action( 'plugins_loaded', 'pmpron_load_textdomain' );
  * Get the number of site credits for a given level.
  *
  * @since unknown
- * @since TBD Added $user_id arg.
+ * @since 0.6.3 Added $user_id arg.
  *
  * @param int      $level_id The membership level ID.
  * @param int|null $user_id  The user ID to pass to the pmpron_site_credits filter. Defaults to the current user.
