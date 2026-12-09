@@ -42,7 +42,7 @@ function pmpron_getSiteCredits( $level_id, $user_id = null ) {
 	global $current_user;
 
 	// Default to the current user when no user ID is passed.
-	if ( empty( $user_id ) ) {
+	if ( null === $user_id ) {
 		$user_id = $current_user->ID;
 	}
 	
