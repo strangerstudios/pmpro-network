@@ -723,7 +723,7 @@ function pmpron_myblogs_allblogs_options()
 	// Get the manage sites post object.
 	$manage_post = pmpron_get_manage_sites_post();
 
-	//In case they have sites but no site credit yet. Assume they have $num site credits.
+	//In case they have sites but site credits were never saved (not just 0). Assume they have $num site credits.
 	//This will give 1 site credit to users on sites upgrading pmpro-network from .1/.2 to .3. 
 	if ( ! metadata_exists( 'user', $current_user->ID, 'pmpron_site_credits' ) && ! empty( $num ) ) {
 		$site_credits = $num;
