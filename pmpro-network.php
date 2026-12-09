@@ -382,7 +382,7 @@ function pmpron_addSite( $sitename, $sitetitle, $user_id = null ) {
 		'signup_create_blog_meta',
 		array(
 			'lang_id' => 'en',
-			'public'  => 0,
+			'public'  => 1,
 		)
 	);
 	$blog_id = wpmu_create_blog( $site, $path, $sitetitle, $user->ID, $meta );
@@ -528,10 +528,6 @@ function pmpron_new_blogs_settings($blog_id)
 	//change the category 1 to "general" (pet peeve of mine)
 	$sqlQuery = "UPDATE " . $wpdb->get_blog_prefix( $blog_id ) . "terms SET name = 'General', slug = 'general' WHERE term_id = 1 LIMIT 1";			
 	$wpdb->query($sqlQuery); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Static query; the only variable is the new site's table prefix.
-	
-	//make the blog public
-	// update_blog_status() also syncs the site's blog_public option and clears the site cache.
-	update_blog_status( $blog_id, 'public', 1 );
 	
 	//add some other categories		
 	/*
